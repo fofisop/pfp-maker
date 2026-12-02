@@ -14,47 +14,96 @@
     height: 100%;
            object-fit: contain;
     top: 0;
-    left: 0;
+    left: 0;}
+
 .layer{
-    position: absolute;
-     width: 100%;
+     position: absolute;
+    width: 100%;
     height: 100%;
-
-    background-color: transparent;
-     mask-size: contain;
-    mask-position: center;
-    mask-repeat: no-repeat;
-
-     -webkit-mask-size: contain;
-    -webkit-mask-position: center;
-    -webkit-mask-repeat: no-repeat;
+    object-fit: contain;
+    top: 0;
+    left: 0;
 }
 
 
 
 
 
-        }
+        
         
     </style>
 </head>
 <body>
     <div class="maker">
         <div class="view">
-            <div class="layer" id="face"></div>
-    <div class="layer" id="shirt"></div>
-    <div class="layer" id="hair"></div>
-    <div class="layer" id="extras"></div>
-            <img id="" src="">
+           
 
-        </div>
+    <img class="layer" id="face">
+    <img class="layer" id="shirt">
+    <img class="layer" id="hair">
+    <img class="layer" id="extras">
+
+</div>
+
+        
         <div class="customize">
+            <h3>Faces</h3>
+
+<img src="face1.png" width="70"
+onclick="changeItem('face', 'face1.png')">
+
+<img src="face2.png" width="70"
+onclick="changeItem('face', 'face2.png')">
+<img src="face3.png" width="70"
+onclick="changeItem('face', 'face3.png')">
+
+
+<h3>Shirts</h3>
+
+<img src="shirt.png" width="70"
+onclick="changeItem('shirt', 'shirt.png')">
+
+
+<h3>Hair</h3>
+
+<img src="hair1.png" width="70"
+onclick="changeItem('hair', 'hair1.png')">
+
+<img src="hair2.png" width="70"
+onclick="changeItem('hair', 'hair2.png')">
+
+<img src="hair3.png" width="70"
+onclick="changeItem('hair', 'hair3.png')">
+
+<img src="hair4.png" width="70"
+onclick="changeItem('hair', 'hair4.png')">
+
+<h3>Extras</h3>
+
+<img src="extra.png" width="70"
+onclick="changeItem('extras', 'extra.png')">
+
+<img src="extra1.png" width="70"
+onclick="changeItem('extras', 'extra1.png')">
+
+<img src="extra2.png" width="70"
+onclick="changeItem('extras', 'extra2.png')">
+
+<img src="extra3.png" width="70"
+onclick="changeItem('extras', 'extra3.png')">
+
+<img src="extra4 (1).png" width="70"
+onclick="changeItem('extras', 'extra4 (1).png')">
+
+<img src="extra5.png" width="70"
+onclick="changeItem('extras', 'extra5.png')">
+
             <label>Skin tone:</label>
 <input type="color" id="skinColor" value="#f1c6a5"
 oninput="changeColor('face',this.value)">
 <label>Hair color:</label>
 <input type="color" id="hairColor" value="#70452c"
-oninput="changeColor('face',hair.value)">
+oninput="changeColor('hair',this.value)">
 <label>Shirt color:</label>
 <input type="color" id="shirtColor" value="#70452c"
 oninput="changeColor('shirt',this.value)">
@@ -66,13 +115,59 @@ oninput="changeColor('shirt',this.value)">
         </div>
     </div>
     <script>
+        const character = {
+    face: "face1.png",
+    shirt: "shirt.png",
+    hair: "hair1.png",
+    extras: "extra5.png"
+        }
+        const colors = {
+    face: "#f1c6a5",
+    shirt: "#70452c",
+    hair: "#70452c",
+    extras: "#ff99bb"
+};
 
-        
+
         function changeItem(layer, image) {
 
     character[layer] = image;
         improveThing();
+
     }
+    function changeColor(layer, color) {
+
+    colors[layer] = color;
+    improveThing();
+
+
+
+}
+function improveThing(){
+      for (let layer in character) {
+
+        const element = document.getElementById(layer);
+        const image = new Image();
+
+        
+        image.onload = function() {
+            const canvas = document.createElement("canvas");
+            const context = canvas.getContext("2d");
+
+            canvas.width = image.naturalWidth;
+            canvas.height = image.naturalHeight;
+
+            context.drawImage(image, 0, 0);
+
+            const imageData = context.getImageData(
+                0, 0, canvas.width, canvas.height
+            );
+        }
+
+}
+
+
+} improveThing();
 
     </script>
 </body>
