@@ -24,9 +24,25 @@
     top: 0;
     left: 0;
 }
+.item {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 8px;
+}
+.item img {
+    width: 70px;
+}
+.item p {
+    margin: 4px 0;
+    font-size: 12px;
+}
 
-
-
+.customize {
+    background-color: lightgray;
+    padding: 20px;
+    border-radius: 12px;
+}
 
 
         
@@ -62,6 +78,8 @@ onclick="changeItem('face', 'face3.png')">
 
 <img src="shirt.png" width="70"
 onclick="changeItem('shirt', 'shirt.png')">
+<img src="shirt2.png" width="70"
+onclick="changeItem('shirt', 'shirt2.png')">
 
 
 <h3>Hair</h3>
@@ -77,26 +95,50 @@ onclick="changeItem('hair', 'hair3.png')">
 
 <img src="hair4.png" width="70"
 onclick="changeItem('hair', 'hair4.png')">
+<img src="hair5.png" width="70"
+onclick="changeItem('hair', 'hair5.png')">
 
 <h3>Extras</h3>
-
+<div class="item">
 <img src="extra.png" width="70"
 onclick="changeItem('extras', 'extra.png')">
-
+<p>Bow</p>
+</div>
+<div class="item">
 <img src="extra1.png" width="70"
 onclick="changeItem('extras', 'extra1.png')">
+<p>Necklace</p>
+</div>
+
+
+
+<div class="item">
 
 <img src="extra2.png" width="70"
 onclick="changeItem('extras', 'extra2.png')">
 
+<p>Eyelashes</p>
+</div>
+<div class = "item">
 <img src="extra3.png" width="70"
 onclick="changeItem('extras', 'extra3.png')">
 
+
+<p>Winged eyeliner</p></div>
+<div class="item">
 <img src="extra4 (1).png" width="70"
 onclick="changeItem('extras', 'extra4 (1).png')">
-
+<p>Glasses</p></div>
+<div class="item">
 <img src="extra5.png" width="70"
 onclick="changeItem('extras', 'extra5.png')">
+<p>Monocle</p></div>
+<div class="item">
+<img src="extra6.png" width="70"
+onclick="changeItem('extras', 'extra6.png')">
+<p>Hearts</p></div>
+
+
 
             <label>Skin tone:</label>
 <input type="color" id="skinColor" value="#f1c6a5"
@@ -118,12 +160,12 @@ oninput="changeColor('shirt',this.value)">
         const character = {
     face: "face1.png",
     shirt: "shirt.png",
-    hair: "hair1.png",
-    extras: "extra5.png"
+    hair: "hair3.png",
+    extras: "extra3.png"
         }
         const colors = {
     face: "#f1c6a5",
-    shirt: "#70452c",
+    shirt: "red",
     hair: "#70452c",
     extras: "#ff99bb"
 };
@@ -162,7 +204,7 @@ function improveThing(){
             const imageData = context.getImageData(
                 0, 0, canvas.width, canvas.height
             );
-        }
+        
 
 
         const pixels = imageData.data;
@@ -187,11 +229,16 @@ function improveThing(){
                 }       
 
         }
+          context.putImageData(imageData, 0, 0);
+            element.src = canvas.toDataURL("image/png");
+
+    };
+   image.src = character[layer];
 
 }
 
-
-} improveThing();
+} 
+improveThing();
 
     </script>
 </body>
