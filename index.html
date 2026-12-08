@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="english">
+  
     <style>
         .view{
               position: relative;
     width: 300px;
     height: 300px;
     margin: auto;
+    border-radius: 5px;
 
         }
         .view img {
@@ -23,6 +25,13 @@
     object-fit: contain;
     top: 0;
     left: 0;
+}
+button{
+    border-radius: 27px;
+    text-decoration-style: wavy;
+    background-color: gray;
+    color: white;
+    border: none;
 }
 .item {
     display: inline-flex;
@@ -44,7 +53,12 @@
     border-radius: 12px;
 }
 
-
+.colorbx{
+    background-color: #f5d6e0;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
         
         
     </style>
@@ -97,6 +111,8 @@ onclick="changeItem('hair', 'hair3.png')">
 onclick="changeItem('hair', 'hair4.png')">
 <img src="hair5.png" width="70"
 onclick="changeItem('hair', 'hair5.png')">
+<img src="hair6.png" width="70"
+onclick="changeItem('hair', 'hair6.png')">
 
 <h3>Extras</h3>
 <div class="item">
@@ -137,10 +153,17 @@ onclick="changeItem('extras', 'extra5.png')">
 <img src="extra6.png" width="70"
 onclick="changeItem('extras', 'extra6.png')">
 <p>Hearts</p></div>
+<div class="item">
+<img src="extra7.png" width="70"
+onclick="changeItem('extras', 'extra7.png')">
+<p>Freckles</p></div>
 
+<button onclick="rmv()">Remove Accessory</button>
 
-
+<div class = "colorbx">
+<h3>Choose Your Colors</h3>
             <label>Skin tone:</label>
+            
 <input type="color" id="skinColor" value="#f1c6a5"
 oninput="changeColor('face',this.value)">
 <label>Hair color:</label>
@@ -152,7 +175,10 @@ oninput="changeColor('shirt',this.value)">
 <label>Add on/Accessories color:</label>
 <input type="color" id="extraThingColor" value="#ff99bb" oninput="changeColor('extras',this.value)"
 >
-
+<label>Background color:</label>
+<input type="color" value="#ffffff"
+oninput="document.querySelector('.view').style.backgroundColor = this.value">
+</div>
 
         </div>
     </div>
@@ -184,6 +210,10 @@ oninput="changeColor('shirt',this.value)">
 
 
 
+}
+function rmv() {
+character.extras = "";
+document.getElementById("extras").src = "";
 }
 function improveThing(){
       for (let layer in character) {

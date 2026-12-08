@@ -1,1 +1,4 @@
-# pfp-maker
+How to run: Click on the demo. Easy as that!
+How to use the project: Click on the various items to customize your character at the top of your screen. Some of the "extras" are hard to see, so  there is text underneath them saying what it is. Use the "Remove Accesory" button to take off anything listed in the "Extras" category. Aka, Bow, Necklace, Eyelashes, Winged Eyeliner, Glasses, Monocle, Hearts, and Freckles. Take a screenpic of the top of your screen and use it as a profile picture! (If you want)
+Sorry that it's more feminine focused and for the lack of accesibility in some areas!
+Shoutout to my mom and my friends for helping out with the harder js stuff and teaching me about it!
